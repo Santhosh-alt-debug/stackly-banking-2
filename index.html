@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stackly Banking Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══════════ SPLASH ═══════════ -->
+<div id="splash">
+  <div class="splash-logo">Stack<span>ly</span></div>
+  <div class="splash-sub">Initializing Stackly</div>
+  <div class="splash-bar"><div class="splash-fill"></div></div>
+</div>
+
+<!-- ═══════════ APP ═══════════ -->
+<div id="app">
+
+  <!-- HEADER -->
+  <header>
+    <a class="logo-wrap" onclick="reloadSite()">
+      <div class="logo-icon">S</div>
+      <div class="logo-text">Stackly<small>Banking Services</small></div>
+    </a>
+    <nav>
+      <a onclick="showPage('home');setNav(this)" class="active" data-page="home">Home</a>
+      <a onclick="scrollToSection('services');setNavByName('home')" data-page="home">Services</a>
+      <a onclick="scrollToSection('about');setNavByName('home')" data-page="home">About</a>
+      <a onclick="scrollToSection('loans');setNavByName('home')" data-page="home">Loans</a>
+      <a onclick="scrollToSection('investments');setNavByName('home')" data-page="home">Investments</a>
+      <a onclick="scrollToSection('contact');setNavByName('home')" data-page="home">Contact</a>
+      <a onclick="showPage('login');setNav(this)" class="nav-btn-outline" data-page="login">Login</a>
+      <a onclick="showPage('signup');setNav(this)" class="nav-cta" data-page="signup">Sign Up</a>
+    </nav>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav" id="mobileNav">
+    <a onclick="showPage('home');closeMobileNav()">Home</a>
+    <a onclick="scrollToSection('services');closeMobileNav()">Services</a>
+    <a onclick="scrollToSection('about');closeMobileNav()">About</a>
+    <a onclick="scrollToSection('loans');closeMobileNav()">Loans</a>
+    <a onclick="scrollToSection('investments');closeMobileNav()">Investments</a>
+    <a onclick="scrollToSection('contact');closeMobileNav()">Contact</a>
+    <a onclick="showPage('login');closeMobileNav()" class="nav-mobile-outline">Login</a>
+    <a onclick="showPage('signup');closeMobileNav()" class="nav-cta">Sign Up</a>
+  </div>
+
+  <!-- ══════════════════ HOME ══════════════════ -->
+  <div id="page-home" class="page active">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-grid"></div>
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Trusted Banking Since 2018
+        </div>
+        <h1>Banking That <span class="gold">Empowers</span><br>Your Financial Future</h1>
+        <p>Stackly delivers premium banking services built on transparency, trust, and technology. From personal accounts to enterprise solutions — we protect and grow your wealth.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('signup')">Open an Account</button>
+          <button class="btn-outline" onclick="scrollToSection('services')">Explore Services</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><div class="stat-num">2.4M+</div><div class="stat-label">Customers</div></div>
+          <div class="stat"><div class="stat-num">98.9%</div><div class="stat-label">Uptime</div></div>
+          <div class="stat"><div class="stat-num">150+</div><div class="stat-label">Services</div></div>
+          <div class="stat"><div class="stat-num">35+</div><div class="stat-label">Awards</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="section-head">
+        <div class="section-tag">Our Services</div>
+        <h2 class="section-title">Comprehensive Banking<br>Solutions for Everyone</h2>
+        <p class="section-sub">From everyday banking to sophisticated investment strategies, Stackly provides every financial service you need under one roof.</p>
+      </div>
+      <picture>
+        <source srcset="https://images.unsplash.com/photo-1601597111158-2fceff292cdc?w=1400&fm=webp&q=80" type="image/webp"/>
+        <img class="section-img" style="height:260px" src="https://images.unsplash.com/photo-1601597111158-2fceff292cdc?w=1400&q=80" alt="Banking services" loading="lazy"/>
+      </picture>
+      <div class="services-grid">
+        <div class="service-card" onclick="show404()">
+          <div class="service-icon">&#128179;</div>
+          <h3>Personal Banking</h3>
+          <p>Savings accounts, current accounts, FDs, and everyday banking tools designed for your personal financial journey.</p>
+          <div class="service-link">Learn more <span>&#8594;</span></div>
+        </div>
+        <div class="service-card" onclick="show404()">
+          <div class="service-icon">&#127970;</div>
+          <h3>Business Banking</h3>
+          <p>Tailored solutions for SMEs and large enterprises including trade finance, cash management, and business credit lines.</p>
+          <div class="service-link">Learn more <span>&#8594;</span></div>
+        </div>
+        <div class="service-card" onclick="show404()">
+          <div class="service-icon">&#128200;</div>
+          <h3>Wealth Management</h3>
+          <p>Expert portfolio management, retirement planning, and bespoke investment strategies for high-net-worth individuals.</p>
+          <div class="service-link">Learn more <span>&#8594;</span></div>
+        </div>
+        <div class="service-card" onclick="show404()">
+          <div class="service-icon">&#128737;</div>
+          <h3>Insurance Services</h3>
+          <p>Comprehensive life, health, vehicle, and property insurance products backed by trusted underwriters.</p>
+          <div class="service-link">Learn more <span>&#8594;</span></div>
+        </div>
+        <div class="service-card" onclick="show404()">
+          <div class="service-icon">&#128257;</div>
+          <h3>Digital Transfers</h3>
+          <p>Instant domestic and international money transfers with competitive exchange rates and zero hidden fees.</p>
+          <div class="service-link">Learn more <span>&#8594;</span></div>
+        </div>
+        <div class="service-card" onclick="show404()">
+          <div class="service-icon">&#129534;</div>
+          <h3>24/7 Support</h3>
+          <p>Round-the-clock customer support via phone, chat, and our mobile app with dedicated relationship managers.</p>
+          <div class="service-link">Learn more <span>&#8594;</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="about-grid">
+        <div class="about-img-wrap">
+          <picture>
+            <source srcset="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&fm=webp&q=80" type="image/webp"/>
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&q=80" alt="Stackly headquarters" loading="lazy"/>
+          </picture>
+          <div class="about-badge">
+            <div class="about-badge-num">8+</div>
+            <div class="about-badge-label">Years of Excellence</div>
+          </div>
+        </div>
+        <div>
+          <div class="section-tag">About Stackly</div>
+          <h2 class="section-title">Built on Trust,<br>Driven by Innovation</h2>
+          <p class="section-sub" style="margin-bottom:0">Founded in Salem, Tamil Nadu, Stackly Banking Services was born from a vision to democratize access to premium financial products. We blend the warmth of community banking with the power of modern fintech.</p>
+          <div class="about-features">
+            <div class="about-feat">
+              <div class="feat-dot"></div>
+              <div>
+                <h4>RBI Regulated</h4>
+                <p>Fully licensed and regulated by the Reserve Bank of India, ensuring your deposits are protected.</p>
+              </div>
+            </div>
+            <div class="about-feat">
+              <div class="feat-dot"></div>
+              <div>
+                <h4>Military-Grade Security</h4>
+                <p>256-bit AES encryption, biometric authentication, and real-time fraud detection for every transaction.</p>
+              </div>
+            </div>
+            <div class="about-feat">
+              <div class="feat-dot"></div>
+              <div>
+                <h4>Community First</h4>
+                <p>We reinvest in the local economy of Salem and surrounding regions through micro-finance and SME programs.</p>
+              </div>
+            </div>
+          </div>
+          <button class="btn-primary" style="margin-top:32px" onclick="show404()">Our Full Story</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOANS -->
+    <section id="loans" style="background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%)">
+      <div class="section-head">
+        <div class="section-tag">Loan Products</div>
+        <h2 class="section-title">Loans Designed<br>Around Your Life</h2>
+        <p class="section-sub">Competitive interest rates, flexible repayment, and instant approvals. Stackly loans are built to say yes when it matters most.</p>
+      </div>
+      <picture>
+        <source srcset="https://images.unsplash.com/photo-1565514020179-026b92b84bb6?w=1400&fm=webp&q=80" type="image/webp"/>
+        <img class="section-img" style="height:200px" src="https://images.unsplash.com/photo-1565514020179-026b92b84bb6?w=1400&q=80" alt="Loan products" loading="lazy"/>
+      </picture>
+      <div class="loans-grid">
+        <div class="loan-card" onclick="show404()">
+          <div class="loan-rate">7.5<span>%</span></div>
+          <h3>Home Loan</h3>
+          <p>Up to 90% financing, up to 30-year tenure, and doorstep processing for your dream home.</p>
+          <button class="loan-btn">Apply Now</button>
+        </div>
+        <div class="loan-card" onclick="show404()">
+          <div class="loan-rate">10.9<span>%</span></div>
+          <h3>Personal Loan</h3>
+          <p>Instant disbursal up to Rs.50 lakh with minimal documentation. No collateral required.</p>
+          <button class="loan-btn">Apply Now</button>
+        </div>
+        <div class="loan-card" onclick="show404()">
+          <div class="loan-rate">8.2<span>%</span></div>
+          <h3>Vehicle Loan</h3>
+          <p>Finance new or used vehicles with up to 100% on-road funding and flexible EMI options.</p>
+          <button class="loan-btn">Apply Now</button>
+        </div>
+        <div class="loan-card" onclick="show404()">
+          <div class="loan-rate">9.5<span>%</span></div>
+          <h3>Business Loan</h3>
+          <p>Fuel your business growth with working capital loans, equipment finance, and term loans.</p>
+          <button class="loan-btn">Apply Now</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INVESTMENTS -->
+    <section id="investments" style="background:var(--navy2)">
+      <div class="section-head">
+        <div class="section-tag">Investments</div>
+        <h2 class="section-title">Grow Your Wealth<br>with Confidence</h2>
+        <p class="section-sub">Put your money to work with Stackly's range of investment products — from risk-free fixed deposits to market-linked mutual funds.</p>
+      </div>
+      <picture>
+        <source srcset="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1400&fm=webp&q=80" type="image/webp"/>
+        <img class="section-img" style="height:200px" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1400&q=80" alt="Investment growth" loading="lazy"/>
+      </picture>
+      <div class="inv-grid">
+        <div class="inv-card" onclick="show404()">
+          <div class="inv-icon">&#128176;</div>
+          <div class="inv-return">Up to 7.8% p.a.</div>
+          <h3>Fixed Deposits</h3>
+          <p>Guaranteed returns with tenures from 7 days to 10 years. Senior citizen benefits available.</p>
+        </div>
+        <div class="inv-card" onclick="show404()">
+          <div class="inv-icon">&#128202;</div>
+          <div class="inv-return">Market-linked</div>
+          <h3>Mutual Funds</h3>
+          <p>Diversified equity, debt, and hybrid funds curated by our expert wealth management team.</p>
+        </div>
+        <div class="inv-card" onclick="show404()">
+          <div class="inv-icon">&#128081;</div>
+          <div class="inv-return">Up to 8.1% p.a.</div>
+          <h3>Government Bonds</h3>
+          <p>Sovereign guarantee backed securities for the risk-averse investor seeking steady income.</p>
+        </div>
+        <div class="inv-card" onclick="show404()">
+          <div class="inv-icon">&#127381;</div>
+          <div class="inv-return">Tax Saving</div>
+          <h3>ELSS Funds</h3>
+          <p>Save up to Rs.1.5 lakh in taxes under Section 80C while building long-term wealth.</p>
+        </div>
+        <div class="inv-card" onclick="show404()">
+          <div class="inv-icon">&#127968;</div>
+          <div class="inv-return">Passive income</div>
+          <h3>Real Estate Funds</h3>
+          <p>Invest in premium real estate portfolios via REITs without the hassle of direct ownership.</p>
+        </div>
+        <div class="inv-card" onclick="show404()">
+          <div class="inv-icon">&#128142;</div>
+          <div class="inv-return">Up to 9% p.a.</div>
+          <h3>Digital Gold</h3>
+          <p>Buy 24K certified digital gold starting from Re.1. Store, transfer, and convert anytime.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="background:var(--navy)">
+      <div class="section-head">
+        <div class="section-tag">Contact Us</div>
+        <h2 class="section-title">We Are Here<br>to Help You</h2>
+        <p class="section-sub">Our team of banking experts is ready to assist you with any queries, account openings, or financial advice.</p>
+      </div>
+      <div class="contact-grid">
+        <div>
+          <picture>
+            <source srcset="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&fm=webp&q=80" type="image/webp"/>
+            <img class="section-img" style="height:220px;margin-bottom:28px" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&q=80" alt="Customer support team" loading="lazy"/>
+          </picture>
+          <div class="contact-info">
+            <div class="contact-item">
+              <div class="contact-item-icon">&#128205;</div>
+              <div>
+                <h4>Branch Address</h4>
+                <p>Chinna Thirupathi, Salem<br>Tamil Nadu, India</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">&#128222;</div>
+              <div>
+                <h4>Customer Care</h4>
+                <p>1800-xxx-xxxx (Toll Free)<br>Mon–Sat, 9AM–6PM</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">&#128140;</div>
+              <div>
+                <h4>Email Support</h4>
+                <p>support@stackly.in<br>Response within 24 hours</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form-wrap">
+          <div class="form-title">Send a Message</div>
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Your full name"/>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="your@email.com"/>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" placeholder="How can we help?"/>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell us more..."></textarea>
+          </div>
+          <button class="submit-btn" onclick="show404()">Send Message</button>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end page-home -->
+
+  <!-- ══════════════════ LOGIN ══════════════════ -->
+  <div id="page-login" class="page">
+    <div class="auth-page">
+      <div class="auth-box">
+        <div class="auth-logo">
+          <div class="logo-icon">S</div>
+          <div class="logo-text">Stackly<small>Banking Services</small></div>
+        </div>
+        <div class="auth-title">Welcome Back</div>
+        <p class="auth-sub">Sign in to your Stackly account</p>
+        <div class="role-toggle">
+          <button class="role-btn active" id="login-user-btn" onclick="setRole('login','user')">User</button>
+          <button class="role-btn" id="login-admin-btn" onclick="setRole('login','admin')">Admin</button>
+        </div>
+        <div class="auth-form">
+          <input type="email" placeholder="Email Address"/>
+          <input type="password" placeholder="Password"/>
+          <button class="auth-submit" onclick="doLogin()">Sign In</button>
+        </div>
+        <div class="auth-switch">
+          Don't have an account? <a onclick="showPage('signup')">Create one</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ SIGNUP ══════════════════ -->
+  <div id="page-signup" class="page">
+    <div class="auth-page">
+      <div class="auth-box">
+        <div class="auth-logo">
+          <div class="logo-icon">S</div>
+          <div class="logo-text">Stackly<small>Banking Services</small></div>
+        </div>
+        <div class="auth-title">Create Account</div>
+        <p class="auth-sub">Join Stackly Banking Services today</p>
+        <div class="role-toggle">
+          <button class="role-btn active" id="signup-user-btn" onclick="setRole('signup','user')">User</button>
+          <button class="role-btn" id="signup-admin-btn" onclick="setRole('signup','admin')">Admin</button>
+        </div>
+        <div class="auth-form">
+          <input type="text" placeholder="Full Name"/>
+          <input type="email" placeholder="Email Address"/>
+          <input type="tel" placeholder="Mobile Number"/>
+          <input type="password" placeholder="Create Password"/>
+          <div id="signup-admin-field" class="hidden">
+            <input type="text" placeholder="Admin Access Code" style="width:100%"/>
+          </div>
+          <button class="auth-submit" onclick="doSignup()">Create Account</button>
+        </div>
+        <div class="auth-switch">
+          Already have an account? <a onclick="showPage('login')">Sign in</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ USER DASHBOARD ══════════════════ -->
+  <div id="page-user-dashboard" class="page">
+    <div class="dashboard">
+      <div class="dash-header">
+        <div>
+          <div class="dash-welcome">Good Day, <span id="dash-user-name">User</span></div>
+          <div style="color:var(--text-muted);font-size:0.82rem;margin-top:4px">Your financial overview</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <span class="dash-role-badge badge-user">Personal Account</span>
+          <button class="logout-btn" onclick="doLogout()">Sign Out</button>
+        </div>
+      </div>
+      <div class="dash-cards">
+        <div class="dash-card">
+          <div class="dash-card-label">Savings Balance</div>
+          <div class="dash-card-value">Rs.2,84,560</div>
+          <div class="dash-card-sub">+3.2% this month</div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-label">FD Amount</div>
+          <div class="dash-card-value">Rs.1,50,000</div>
+          <div class="dash-card-sub">Matures in 6 months</div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-label">Loan Outstanding</div>
+          <div class="dash-card-value">Rs.85,200</div>
+          <div class="dash-card-sub">Next EMI: 15 Apr 2026</div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-label">Investments</div>
+          <div class="dash-card-value">Rs.45,800</div>
+          <div class="dash-card-sub">Mutual Funds</div>
+        </div>
+      </div>
+      <div class="dash-table-wrap">
+        <div class="dash-table-title">
+          Recent Transactions
+          <button class="btn-outline" style="padding:7px 16px;font-size:0.75rem" onclick="show404()">View All</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="dash-table">
+            <thead><tr>
+              <th>Date</th><th>Description</th><th>Amount</th><th>Status</th>
+            </tr></thead>
+            <tbody>
+              <tr><td>08 Apr 2026</td><td>NEFT Transfer — SBI</td><td style="color:#34d399">+Rs.25,000</td><td><span class="status-pill status-success">Success</span></td></tr>
+              <tr><td>07 Apr 2026</td><td>Electricity Bill — TNEB</td><td style="color:#f87171">-Rs.2,450</td><td><span class="status-pill status-success">Success</span></td></tr>
+              <tr><td>06 Apr 2026</td><td>EMI — Home Loan</td><td style="color:#f87171">-Rs.12,300</td><td><span class="status-pill status-success">Success</span></td></tr>
+              <tr><td>05 Apr 2026</td><td>SIP — Axis Bluechip Fund</td><td style="color:#f87171">-Rs.5,000</td><td><span class="status-pill status-pending">Pending</span></td></tr>
+              <tr><td>04 Apr 2026</td><td>Salary Credit</td><td style="color:#34d399">+Rs.68,000</td><td><span class="status-pill status-success">Success</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn-primary" onclick="show404()">Transfer Money</button>
+        <button class="btn-outline" onclick="show404()">Pay Bills</button>
+        <button class="btn-outline" onclick="show404()">Apply for Loan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ ADMIN DASHBOARD ══════════════════ -->
+  <div id="page-admin-dashboard" class="page">
+    <div class="dashboard">
+      <div class="dash-header">
+        <div>
+          <div class="dash-welcome">Admin Panel — <span style="color:#ff8a65">Stackly</span></div>
+          <div style="color:var(--text-muted);font-size:0.82rem;margin-top:4px">System overview and management</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <span class="dash-role-badge badge-admin">Administrator</span>
+          <button class="logout-btn" onclick="doLogout()">Sign Out</button>
+        </div>
+      </div>
+      <div class="dash-cards">
+        <div class="dash-card">
+          <div class="dash-card-label">Total Customers</div>
+          <div class="dash-card-value">24,813</div>
+          <div class="dash-card-sub">+128 this week</div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-label">Total Deposits</div>
+          <div class="dash-card-value">Rs.48.2Cr</div>
+          <div class="dash-card-sub">+2.1% vs last month</div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-label">Active Loans</div>
+          <div class="dash-card-value">3,641</div>
+          <div class="dash-card-sub">Rs.12.4Cr outstanding</div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-label">Pending KYC</div>
+          <div class="dash-card-value" style="color:#fbbf24">182</div>
+          <div class="dash-card-sub">Requires action</div>
+        </div>
+      </div>
+      <div class="dash-table-wrap">
+        <div class="dash-table-title">
+          Recent Account Applications
+          <button class="btn-outline" style="padding:7px 16px;font-size:0.75rem" onclick="show404()">Manage All</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="dash-table">
+            <thead><tr>
+              <th>App ID</th><th>Customer</th><th>Type</th><th>Date</th><th>Status</th>
+            </tr></thead>
+            <tbody>
+              <tr><td>#STK-8821</td><td>Priya Sharma</td><td>Savings Account</td><td>09 Apr 2026</td><td><span class="status-pill status-pending">Pending</span></td></tr>
+              <tr><td>#STK-8820</td><td>Rajan Kumar</td><td>Home Loan</td><td>09 Apr 2026</td><td><span class="status-pill status-success">Approved</span></td></tr>
+              <tr><td>#STK-8819</td><td>Meena Devi</td><td>FD — Rs.1L</td><td>08 Apr 2026</td><td><span class="status-pill status-success">Approved</span></td></tr>
+              <tr><td>#STK-8818</td><td>Anand S</td><td>Personal Loan</td><td>08 Apr 2026</td><td><span class="status-pill status-fail">Rejected</span></td></tr>
+              <tr><td>#STK-8817</td><td>Kavitha R</td><td>Business Account</td><td>07 Apr 2026</td><td><span class="status-pill status-pending">Pending</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn-primary" onclick="show404()">Manage Users</button>
+        <button class="btn-outline" onclick="show404()">Loan Approvals</button>
+        <button class="btn-outline" onclick="show404()">Generate Reports</button>
+        <button class="btn-outline" onclick="show404()">System Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ 404 PAGE ══════════════════ -->
+  <div id="page-404" class="page">
+    <div class="not-found">
+      <div class="nf-code">404</div>
+      <div class="nf-title">Page Not Found</div>
+      <p class="nf-sub">This page is under development or does not exist. Return to the home page to continue browsing Stackly Banking Services.</p>
+      <div class="nf-btns">
+        <button class="btn-primary" onclick="showPage('home')">Back to Home</button>
+        <button class="btn-ghost" onclick="goBack()">Go Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo-wrap" onclick="reloadSite()" style="cursor:pointer;text-decoration:none;margin-bottom:16px;display:inline-flex">
+          <div class="logo-icon">S</div>
+          <div class="logo-text">Stackly<small>Banking Services</small></div>
+        </a>
+        <p>Stackly Banking Services is committed to making financial excellence accessible to every individual and business across Tamil Nadu and beyond.</p>
+        <div class="footer-addr">
+          Chinna Thirupathi, Salem<br>
+          Tamil Nadu, India<br>
+          support@stackly.in
+        </div>
+        <div class="social-row">
+          <a class="social-btn" onclick="show404()" title="Facebook">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a class="social-btn" onclick="show404()" title="Twitter / X">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a class="social-btn" onclick="show404()" title="Instagram">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" style="fill:var(--navy2)"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" style="stroke:var(--navy2);stroke-width:2"/></svg>
+          </a>
+          <a class="social-btn" onclick="show404()" title="LinkedIn">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a class="social-btn" onclick="show404()" title="YouTube">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" style="fill:var(--navy)"/></svg>
+          </a>
+          <a class="social-btn" onclick="show404()" title="WhatsApp">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a onclick="show404()">Personal Banking</a></li>
+          <li><a onclick="show404()">Business Banking</a></li>
+          <li><a onclick="show404()">Loans</a></li>
+          <li><a onclick="show404()">Investments</a></li>
+          <li><a onclick="show404()">Insurance</a></li>
+          <li><a onclick="show404()">Digital Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a onclick="show404()">About Us</a></li>
+          <li><a onclick="show404()">Careers</a></li>
+          <li><a onclick="show404()">Press</a></li>
+          <li><a onclick="show404()">Privacy Policy</a></li>
+          <li><a onclick="show404()">Terms of Service</a></li>
+          <li><a onclick="show404()">Grievance Redressal</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright &copy; 2026 Stackly Banking Services. All rights reserved.</p>
+      <p style="color:var(--silver)">RBI Regulated | DICGC Insured</p>
+    </div>
+  </footer>
+
+</div><!-- end #app -->
+
+<!-- Scroll to top button -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</button>
+
+<script src="app.js"></script>
+</body>
+</html>
